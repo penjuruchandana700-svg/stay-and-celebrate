@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stay & Celebrate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Stay<span>&</span>Celebrate</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#hotels">Hotels</a>
+        <a href="#events">Events</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#booking" class="nav-btn">Book Now</a>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">WELCOME TO STAY & CELEBRATE</p>
+        <h1>Find Your Stay.<br>
+        Plan Your Celebration.</h1>
+
+        <p>
+            Discover luxury hotels and beautiful event
+            spaces for your special moments.
+        </p>
+
+        <a href="#hotels" class="main-btn">Explore Now</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+    <p class="small-title">ABOUT US</p>
+    <h2>Make Every Moment Special</h2>
+    <p>
+        We help you discover comfortable hotels and
+        perfect event venues at affordable prices.
+    </p>
+</section>
+
+<!-- HOTELS -->
+
+<section class="services" id="hotels">
+    <p class="small-title">OUR HOTELS</p>
+    <h2>Discover Our Hotels</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800">
+            <div class="card-info">
+                <h3>Luxury Resort</h3>
+                <p>Beautiful rooms with swimming pool.</p>
+                <h4>₹4,000 / night</h4>
+                <button onclick="selectBooking('hotel','Luxury Resort',4000)">
+                    Book Now
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800">
+            <div class="card-info">
+                <h3>Deluxe Hotel</h3>
+                <p>Comfortable rooms and premium services.</p>
+                <h4>₹2,500 / night</h4>
+                <button onclick="selectBooking('hotel','Deluxe Hotel',2500)">
+                    Book Now
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800">
+            <div class="card-info">
+                <h3>Standard Hotel</h3>
+                <p>Affordable and comfortable accommodation.</p>
+                <h4>₹1,500 / night</h4>
+                <button onclick="selectBooking('hotel','Standard Hotel',1500)">
+                    Book Now
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- EVENTS -->
+
+<section class="services event-section" id="events">
+    <p class="small-title">OUR EVENTS</p>
+    <h2>Book Your Special Event</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800">
+            <div class="card-info">
+                <h3>Birthday Party</h3>
+                <p>Celebrate your birthday in style.</p>
+                <h4>₹5,000 / package</h4>
+                <button onclick="selectBooking('event','Birthday Party',5000)">
+                    Book Now
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800">
+            <div class="card-info">
+                <h3>Wedding Event</h3>
+                <p>Make your wedding unforgettable.</p>
+                <h4>₹20,000 / package</h4>
+                <button onclick="selectBooking('event','Wedding Event',20000)">
+                    Book Now
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800">
+            <div class="card-info">
+                <h3>Conference Hall</h3>
+                <p>Perfect space for business meetings.</p>
+                <h4>₹10,000 / package</h4>
+                <button onclick="selectBooking('event','Conference Hall',10000)">
+                    Book Now
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKING FORM -->
+
+<section class="booking" id="booking">
+    <p class="small-title">RESERVATION</p>
+    <h2>Book Your Experience</h2>
+
+    <form id="bookingForm">
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label>Booking Type</label>
+        <select id="type" required>
+            <option value="">Select Booking Type</option>
+            <option value="hotel">Hotel</option>
+            <option value="event">Event</option>
+        </select>
+
+        <label>Select Hotel / Event</label>
+        <select id="item" required>
+            <option value="">Select an option</option>
+        </select>
+
+        <label>Booking Date</label>
+        <input type="date" id="date" required>
+
+        <label>Number of Guests</label>
+        <input type="number" id="guests" min="1" value="1" required>
+
+        <div class="total">
+            <span>Total Amount</span>
+            <h2 id="price">₹0</h2>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Confirm Booking
+        </button>
+
+    </form>
+
+    <div id="result"></div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <h2>Stay & Celebrate</h2>
+    <p>Your comfort and happiness are our priority.</p>
+    <p>Email: support@staycelebrate.com</p>
+    <p>Phone: +91 9876543210</p>
+</section>
+
+<footer>
+    <p>© 2026 Stay & Celebrate. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
